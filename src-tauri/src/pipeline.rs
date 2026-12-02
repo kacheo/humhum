@@ -142,6 +142,7 @@ pub enum TranscriptionOutcome {
 
 pub fn transcription_outcome(result: Result<String, TranscriptionError>) -> TranscriptionOutcome {
     match result {
+        Ok(raw) if raw.trim().is_empty() => TranscriptionOutcome::SilentIdle,
         Ok(raw) => TranscriptionOutcome::Proceed(raw),
         Err(TranscriptionError::EmptyResult) => TranscriptionOutcome::SilentIdle,
         Err(e) => TranscriptionOutcome::Error {
@@ -368,6 +369,14 @@ mod tests {
         assert_eq!(
             transcription_outcome(Ok("hello".into())),
             TranscriptionOutcome::Proceed("hello".into())
+        );
+    }
+
+    #[test]
+    fn blank_successful_transcript_is_silent_idle() {
+        assert_eq!(
+            transcription_outcome(Ok("  \n".into())),
+            TranscriptionOutcome::SilentIdle
         );
     }
 

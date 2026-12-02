@@ -114,6 +114,10 @@ pub async fn dispatch_cleanup_measured(
     match (mode, provider) {
         (CleanupMode::None, _) | (CleanupMode::Local, None) => (Ok(raw.to_string()), None),
         (CleanupMode::Api, None) => (Err(CleanupError::NoKeyConfigured), None),
+        // With so little context a cloud model may ask for text instead of editing it.
+        (CleanupMode::Api, Some(_)) if raw.split_whitespace().take(3).count() < 3 => {
+            (Ok(raw.to_string()), None)
+        }
         (_, Some(provider)) => usage::measure(provider, raw).await,
     }
 }
@@ -524,9 +528,21 @@ mod tests {
     }
 
     #[tokio::test]
+    async fn short_cloud_transcripts_bypass_provider_and_usage() {
+        for raw in ["", "  ", "Yes.", "Thank you!"] {
+            let provider = StubProvider::new(Ok("Please provide text to clean.".into()));
+            let (result, attempt) =
+                dispatch_cleanup_measured(raw, CleanupMode::Api, Some(&provider)).await;
+            assert_eq!(result.unwrap(), raw);
+            assert!(attempt.is_none());
+            assert!(provider.0.lock().unwrap().is_some());
+        }
+    }
+
+    #[tokio::test]
     async fn dispatch_api_is_available_without_license() {
         let p = StubProvider::new(Ok("clean".into()));
-        let result = dispatch_cleanup("raw", CleanupMode::Api, Some(&p)).await;
+        let result = dispatch_cleanup("three spoken words", CleanupMode::Api, Some(&p)).await;
         assert_eq!(result.unwrap(), "clean");
     }
 
@@ -541,7 +557,7 @@ mod tests {
     #[tokio::test]
     async fn dispatch_api_pro_with_provider_returns_cleaned() {
         let p = StubProvider::new(Ok("CLEANED".into()));
-        let r = dispatch_cleanup("raw", CleanupMode::Api, Some(&p)).await;
+        let r = dispatch_cleanup("three spoken words", CleanupMode::Api, Some(&p)).await;
         assert_eq!(r.unwrap(), "CLEANED");
     }
 
