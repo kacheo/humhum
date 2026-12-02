@@ -47,7 +47,7 @@ Production/build dependencies for Apple Silicon. Build-only crates are conservat
 | clang-sys | 1.8.1 | Apache-2.0 | [Source](https://crates.io/api/v1/crates/clang-sys/1.8.1/download) |
 | cmake | 0.1.58 | MIT OR Apache-2.0 | [Source](https://crates.io/api/v1/crates/cmake/0.1.58/download) |
 | const-oid | 0.10.3 | Apache-2.0 OR MIT | [Source](https://crates.io/api/v1/crates/const-oid/0.10.3/download) |
-| cookie | 0.18.1 | MIT OR Apache-2.0 | [Source](https://crates.io/api/v1/crates/cookie/0.18.1/download) |
+| cookie | 0.18.3 | MIT OR Apache-2.0 | [Source](https://crates.io/api/v1/crates/cookie/0.18.3/download) |
 | core-foundation | 0.10.1 | MIT OR Apache-2.0 | [Source](https://crates.io/api/v1/crates/core-foundation/0.10.1/download) |
 | core-foundation | 0.9.4 | MIT OR Apache-2.0 | [Source](https://crates.io/api/v1/crates/core-foundation/0.9.4/download) |
 | core-foundation-sys | 0.8.7 | MIT OR Apache-2.0 | [Source](https://crates.io/api/v1/crates/core-foundation-sys/0.8.7/download) |
@@ -109,7 +109,7 @@ Production/build dependencies for Apple Silicon. Build-only crates are conservat
 | foreign-types | 0.5.0 | MIT OR Apache-2.0 | [Source](https://crates.io/api/v1/crates/foreign-types/0.5.0/download) |
 | foreign-types-macros | 0.2.3 | MIT OR Apache-2.0 | [Source](https://crates.io/api/v1/crates/foreign-types-macros/0.2.3/download) |
 | foreign-types-shared | 0.3.1 | MIT OR Apache-2.0 | [Source](https://crates.io/api/v1/crates/foreign-types-shared/0.3.1/download) |
-| form_urlencoded | 1.2.2 | MIT OR Apache-2.0 | [Source](https://crates.io/api/v1/crates/form_urlencoded/1.2.2/download) |
+| form_urlencoded | 1.2.3 | MIT OR Apache-2.0 | [Source](https://crates.io/api/v1/crates/form_urlencoded/1.2.3/download) |
 | fs_extra | 1.3.0 | MIT | [Source](https://crates.io/api/v1/crates/fs_extra/1.3.0/download) |
 | futures | 0.3.32 | MIT OR Apache-2.0 | [Source](https://crates.io/api/v1/crates/futures/0.3.32/download) |
 | futures-channel | 0.3.32 | MIT OR Apache-2.0 | [Source](https://crates.io/api/v1/crates/futures-channel/0.3.32/download) |
@@ -323,7 +323,7 @@ Production/build dependencies for Apple Silicon. Build-only crates are conservat
 | typeid | 1.0.3 | MIT OR Apache-2.0 | [Source](https://crates.io/api/v1/crates/typeid/1.0.3/download) |
 | typenum | 1.20.1 | MIT OR Apache-2.0 | [Source](https://crates.io/api/v1/crates/typenum/1.20.1/download) |
 | unicode-ident | 1.0.24 | (MIT OR Apache-2.0) AND Unicode-3.0 | [Source](https://crates.io/api/v1/crates/unicode-ident/1.0.24/download) |
-| url | 2.5.8 | MIT OR Apache-2.0 | [Source](https://crates.io/api/v1/crates/url/2.5.8/download) |
+| url | 2.5.9 | MIT OR Apache-2.0 | [Source](https://crates.io/api/v1/crates/url/2.5.9/download) |
 | urlpattern | 0.6.0 | MIT | [Source](https://crates.io/api/v1/crates/urlpattern/0.6.0/download) |
 | utf-8 | 0.7.6 | MIT OR Apache-2.0 | [Source](https://crates.io/api/v1/crates/utf-8/0.7.6/download) |
 | utf8_iter | 1.0.4 | Apache-2.0 OR MIT | [Source](https://crates.io/api/v1/crates/utf8_iter/1.0.4/download) |
