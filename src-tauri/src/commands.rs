@@ -214,7 +214,7 @@ pub async fn test_api_key(
 }
 
 #[tauri::command]
-pub fn get_cleanup_models() -> [cleanup::ModelOption; 4] {
+pub fn get_cleanup_models() -> [cleanup::ModelOption; 6] {
     cleanup::CLOUD_MODELS
 }
 
