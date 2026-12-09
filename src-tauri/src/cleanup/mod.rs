@@ -128,7 +128,7 @@ pub struct ModelOption {
     label: &'static str,
 }
 
-pub const CLOUD_MODELS: [ModelOption; 4] = [
+pub const CLOUD_MODELS: [ModelOption; 6] = [
     ModelOption {
         provider: ApiProvider::OpenAi,
         id: OPENAI_CLEANUP_MODEL,
@@ -148,6 +148,16 @@ pub const CLOUD_MODELS: [ModelOption; 4] = [
         provider: ApiProvider::Anthropic,
         id: "claude-sonnet-4-6",
         label: "Claude Sonnet 4.6",
+    },
+    ModelOption {
+        provider: ApiProvider::Anthropic,
+        id: "claude-haiku-5-5",
+        label: "Claude Haiku 5.5",
+    },
+    ModelOption {
+        provider: ApiProvider::Anthropic,
+        id: "claude-sonnet-5-5",
+        label: "Claude Sonnet 5.5",
     },
 ];
 
@@ -470,15 +480,19 @@ pub async fn verify_model_key(
                 .bearer_auth(key)
                 .json(&body)
         }
-        ApiProvider::Anthropic => client
-            .post(format!("{base_url}/messages"))
-            .header("x-api-key", key)
-            .header("anthropic-version", "2023-06-01")
-            .json(&serde_json::json!({
+        ApiProvider::Anthropic => {
+            let mut body = serde_json::json!({
                 "model": model,
                 "max_tokens": 1,
                 "messages": [{ "role": "user", "content": "hi" }]
-            })),
+            });
+            anthropic::configure_request(model, &mut body);
+            client
+                .post(format!("{base_url}/messages"))
+                .header("x-api-key", key)
+                .header("anthropic-version", anthropic::api_version(model))
+                .json(&body)
+        }
     };
     let resp = req
         .send()
@@ -836,6 +850,32 @@ mod tests {
         let r = verify_key(ApiProvider::Anthropic, "sk-ant", &server.url()).await;
         assert!(r.is_ok());
         m.assert_async().await;
+    }
+
+    #[tokio::test]
+    async fn anthropic_new_presets_verify_with_compatible_settings() {
+        for (model, thinking, cap) in [
+            ("claude-haiku-5-5", "adaptive", 1025),
+            ("claude-sonnet-5-5", "between_tools", 1),
+        ] {
+            let mut server = mockito::Server::new_async().await;
+            let request = server
+                .mock("POST", "/messages")
+                .match_header("anthropic-version", "2026-10-21")
+                .match_body(mockito::Matcher::Json(serde_json::json!({
+                    "model": model, "max_tokens": cap,
+                    "thinking": {"type": thinking},
+                    "output_config": {"effort": "low"},
+                    "messages": [{"role":"user", "content":"hi"}]
+                })))
+                .with_status(200)
+                .create_async()
+                .await;
+            assert!(verify_model_key(ApiProvider::Anthropic, model, "sk-ant", &server.url())
+                .await
+                .is_ok());
+            request.assert_async().await;
+        }
     }
 
     #[tokio::test]

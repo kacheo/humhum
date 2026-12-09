@@ -20,6 +20,8 @@ vi.mock("../../lib/ipc", () => ({
       { provider: "open_ai", id: "gpt-4o-mini", label: "GPT-4o mini (retiring)" },
       { provider: "open_ai", id: "gpt-6-luna", label: "GPT-6 Luna" },
       { provider: "anthropic", id: "claude-haiku-4-5-20251001", label: "Claude Haiku 4.5" },
+      { provider: "anthropic", id: "claude-haiku-5-5", label: "Claude Haiku 5.5" },
+      { provider: "anthropic", id: "claude-sonnet-5-5", label: "Claude Sonnet 5.5" },
     ]),
     getCleanupUsage: vi.fn().mockResolvedValue({
       month: "2024-02", currentMonth: "2024-02", firstMonth: null, days: {},
@@ -451,6 +453,22 @@ test("shows token usage with cleanup disabled", async () => {
   await userEvent.click(screen.getByRole("tab", { name: "AI" }));
   expect(await screen.findByRole("heading", { name: "February 2024" })).toBeInTheDocument();
   expect(screen.getByText("All-time usage")).toBeInTheDocument();
+});
+
+test.each(["claude-haiku-5-5", "claude-sonnet-5-5"])("saves and verifies the selected Claude preset %s", async (model) => {
+  await renderPanel();
+  await userEvent.click(screen.getByRole("tab", { name: "AI" }));
+  await userEvent.selectOptions(screen.getByLabelText("Mode"), "api");
+  await userEvent.selectOptions(screen.getByLabelText("Provider"), "anthropic");
+  await userEvent.selectOptions(screen.getByLabelText("Cleanup model"), model);
+  await userEvent.type(screen.getByLabelText("API key"), "sk-ant-test");
+  await userEvent.click(screen.getByRole("button", { name: "Verify & Save" }));
+  await waitFor(() => expect(ipc.testApiKey).toHaveBeenCalledWith("anthropic", "sk-ant-test", model));
+  await userEvent.click(screen.getByRole("button", { name: "Save preferences" }));
+  await waitFor(() => expect(ipc.savePrefs).toHaveBeenCalledWith(expect.objectContaining({ anthropicModel: model })));
+  await userEvent.selectOptions(screen.getByLabelText("Cleanup model"), "claude-haiku-4-5-20251001");
+  await userEvent.click(screen.getByRole("button", { name: "Discard" }));
+  expect(screen.getByLabelText("Cleanup model")).toHaveValue(model);
 });
 
 test("a failed model catalog blocks verification but allows removing a saved key", async () => {
