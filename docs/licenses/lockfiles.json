@@ -1,6 +1,6 @@
 {
-  "package-lock.json": "164fb7e1c35310733b5b7dc390ae09a9c92c9c6de6216dac8c7b331bb8f4f5c1",
-  "src-tauri/Cargo.lock": "606fea6e8d6a3979834d8a4662148e8c39e8af9531164f8bc363fff5e99f300e",
-  "src-tauri/Cargo.toml": "86ed5a332c61a21d1b2ac107aa326f93b10f14c9eebe06353b5f511eb3a6cc6d",
+  "package-lock.json": "38a82204bd98981adea261668d2d8fa57ffc6494d4e2c18ba96eb47f87063ae2",
+  "src-tauri/Cargo.lock": "590642c049bd7b0ba8e5311e5b987357665a478301c20bdd3ebf526b2a6d3310",
+  "src-tauri/Cargo.toml": "cccb0b7a727c1ca451b58f9a43c684ae0c2d9effb3c622cf2cbeeca77e7a55c8",
   "about.toml": "0a8f6188e41d583db2d4d8fbb6573c7d999ceeec5325a98b3e7f4620a73a0ae7"
 }
